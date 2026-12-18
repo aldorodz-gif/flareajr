@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import AddToPipelineSheet, { PipelineLead } from './AddToPipelineSheet';
 import WriteEmailSheet from './WriteEmailSheet';
 import { exportRowsToXlsx } from './exportXlsx';
+import SourceBadge from './SourceBadge';
 import SkeletonRows from './SkeletonRows';
 import { PERPLEXITY_FEATURES_ENABLED } from '@/lib/featureFlags';
 import LeadFeedbackButtons, { logLeadFeedback } from './LeadFeedbackButtons';
@@ -438,7 +439,7 @@ export default function OpportunitiesTab() {
             fontWeight: 500,
           }}
         >
-          Fewer verified leads today — quality over quantity.
+          {filtered.length} {filtered.length === 1 ? 'lead matches' : 'leads match'} the current filters.
         </div>
       )}
 
@@ -528,40 +529,7 @@ export default function OpportunitiesTab() {
                 })()}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2, flexWrap: 'wrap' }}>
                   <p style={{ fontSize: 12, color: '#64748B', margin: 0, lineHeight: 1.4 }}>{headline}</p>
-                  {o.source_url ? (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <a
-                        href={o.source_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        style={{ fontSize: 11, color: '#0EA5E9', textDecoration: 'underline', fontWeight: 500 }}
-                        title={o.source_url}
-                      >
-                        Source ↗
-                      </a>
-                      <span
-                        title="Source URL verified — page loads and mentions the company"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 3,
-                          fontSize: 10,
-                          fontWeight: 600,
-                          color: '#059669',
-                          background: '#ECFDF5',
-                          border: '1px solid #A7F3D0',
-                          borderRadius: 4,
-                          padding: '1px 5px',
-                          lineHeight: 1.2,
-                        }}
-                      >
-                        ✓ Verified
-                      </span>
-                    </span>
-                  ) : (
-                    <span style={{ fontSize: 11, color: '#94A3B8' }}>No source</span>
-                  )}
+                  <SourceBadge url={o.source_url} />
                   <button
                     onClick={() => setExpandedId(expanded ? null : o.id)}
                     style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, display: 'inline-flex', alignItems: 'center' }}
@@ -610,11 +578,7 @@ export default function OpportunitiesTab() {
                         </div>
                       </div>
                     )}
-                    {o.source_url ? (
-                      <a href={o.source_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: '#0EA5E9', textDecoration: 'none', display: 'inline-block', marginTop: 8 }}>View source ↗</a>
-                    ) : (
-                      <span style={{ fontSize: 12, color: '#94A3B8', display: 'inline-block', marginTop: 8 }}>No source link</span>
-                    )}
+                    <SourceBadge url={o.source_url} details />
                   </div>
                 )}
               </div>
