@@ -200,8 +200,8 @@ const MarketHeatTab = () => {
       await persistMarket();
       if (newLeads.length === 0) {
         toast({
-          title: 'No verified signals',
-          description: 'No verified signals found for this scan — try broadening the market or category.',
+          title: 'No signals',
+          description: 'No signals found for this scan — try broadening the market or category.',
         });
       } else {
         toast({ title: 'Scan complete', description: `${newLeads.length} fresh leads in ${city}, ${state}` });
